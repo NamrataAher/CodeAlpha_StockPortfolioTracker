@@ -1,0 +1,51 @@
+stock_prices = {
+    "AAPL": 180,
+    "TSLA": 250,
+    "GOOG": 120,
+    "AMZN": 100
+}
+
+portfolio = {}
+
+while True:
+    stock = input("Enter stock name (or 'done' to finish): ").upper()
+    if stock == "DONE":
+        break
+
+    if stock not in stock_prices:
+        print("Stock not found")
+        continue
+
+    try:
+        qty = int(input("Enter quantity: "))
+        if qty <= 0:
+            print("Invalid quantity")
+            continue
+
+        portfolio[stock] = portfolio.get(stock, 0) + qty
+
+    except ValueError:
+        print("Invalid input")
+
+if not portfolio:
+    print("No stocks entered")
+else:
+    total = 0
+    print("\nPortfolio Details:")
+
+    for stock, qty in portfolio.items():
+        value = stock_prices[stock] * qty
+        total += value
+        print(stock, qty, value)
+
+    print("\nTotal Investment:", total)
+
+    with open("my_portfolio.txt", "w") as file:
+        file.write("Portfolio Details\n")
+        for stock, qty in portfolio.items():
+            value = stock_prices[stock] * qty
+            file.write(f"{stock} {qty} {value}\n")
+        file.write(f"Total Investment {total}\n")
+
+
+
